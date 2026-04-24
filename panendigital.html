@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PanenDigital - Ekosistem Agroteknologi Modern</title>
+    <style>
+        /* ================= RESET & VARIABEL ================= */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; scroll-behavior: smooth; }
+        :root { --primary: #2ECC71; --primary-dark: #27AE60; --dark: #0a0f0d; --light: #F9F9F9; --glass: rgba(255, 255, 255, 0.05); --glass-border: rgba(255, 255, 255, 0.1); }
+        body { background-color: var(--dark); color: var(--light); overflow-x: hidden; }
+
+        /* ================= NAVBAR ================= */
+        header { position: fixed; top: 0; width: 100%; padding: 20px 50px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; transition: all 0.3s ease; }
+        header.scrolled { background: rgba(10, 15, 13, 0.8); backdrop-filter: blur(15px); padding: 15px 50px; border-bottom: 1px solid var(--glass-border); box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
+        .logo { font-size: 1.8rem; font-weight: 800; color: var(--light); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--primary); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: var(--light); text-decoration: none; font-weight: 500; font-size: 1rem; transition: color 0.3s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0%; height: 2px; background: var(--primary); transition: width 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ================= ANIMASI UMUM ================= */
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-15px) rotate(5deg); } }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        section { min-height: 100vh; padding: 100px 50px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
+        .section-title { font-size: 3rem; margin-bottom: 50px; text-align: center; background: linear-gradient(45deg, #fff, var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        /* ================= SECTION 1: HERO (VIDEO) ================= */
+        .hero { padding: 0; text-align: center; overflow: hidden; justify-content: center; }
+        .hero-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; transform: translate(-50%, -50%); z-index: -1; filter: brightness(0.3) contrast(1.2); }
+        .hero-content { z-index: 1; max-width: 800px; padding: 20px; }
+        .hero-content h1 { font-size: 4.5rem; margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .hero-content p { font-size: 1.3rem; margin-bottom: 40px; color: #ddd; }
+        .btn { padding: 15px 40px; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 50px; background: linear-gradient(45deg, var(--primary), var(--primary-dark)); color: white; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+        .btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 25px rgba(46, 204, 113, 0.5); }
+
+        /* ================= SECTION 2: TENTANG (CSS 3D) ================= */
+        .tentang { background: linear-gradient(180deg, var(--dark) 0%, #111a14 100%); }
+        .cards-container { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; perspective: 1000px; }
+        .card-css { width: 300px; padding: 40px 20px; background: var(--glass); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); border-radius: 20px; text-align: center; transition: transform 0.5s ease, border-color 0.3s ease; transform-style: preserve-3d; }
+        .card-css:hover { transform: rotateY(15deg) rotateX(10deg) translateZ(20px); border-color: var(--primary); }
+        .card-css .icon { font-size: 4rem; margin-bottom: 20px; transform: translateZ(50px); animation: float 3s ease-in-out infinite; }
+        .card-css h3 { transform: translateZ(30px); margin-bottom: 15px; font-size: 1.5rem; }
+        .card-css p { transform: translateZ(20px); color: #bbb; line-height: 1.6; }
+
+        /* ================= SECTION 3: PRODUK (JS 3D TILT) ================= */
+        .produk { background: #0a0f0d; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; width: 100%; max-width: 1200px; }
+        .tilt-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px; padding: 30px; text-align: center; transform-style: preserve-3d; will-change: transform; transition: box-shadow 0.3s ease; position: relative; }
+        .tilt-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 20px; background: radial-gradient(circle at 50% 0%, rgba(46, 204, 113, 0.2), transparent 70%); opacity: 0; transition: opacity 0.3s; z-index: -1; }
+        .tilt-card:hover::before { opacity: 1; }
+        .tilt-card img { width: 150px; height: 150px; object-fit: contain; transform: translateZ(60px); margin-bottom: 20px; filter: drop-shadow(0 20px 20px rgba(0,0,0,0.5)); }
+        .tilt-card h3 { transform: translateZ(40px); margin-bottom: 10px; }
+        .tilt-card p { transform: translateZ(30px); color: var(--primary); font-weight: bold; font-size: 1.2rem; }
+
+        /* ================= SECTION 4: VIDEO PROFIL ================= */
+        .video-profil { background: linear-gradient(0deg, #111a14 0%, var(--dark) 100%); }
+        .video-container { width: 100%; max-width: 900px; margin: 0 auto; border-radius: 20px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 15px 35px rgba(0,0,0,0.6); position: relative; background: var(--dark); }
+        .video-container video { width: 100%; display: block; border-radius: 20px; outline: none; }
+
+        /* ================= SECTION 5: GAMIFICATION ================= */
+        .game-section { background: radial-gradient(circle at center, #111a14 0%, var(--dark) 100%); }
+        .game-container { position: relative; width: 100%; max-width: 800px; height: 400px; background: rgba(0,0,0,0.4); border: 2px dashed var(--primary-dark); border-radius: 20px; overflow: hidden; cursor: crosshair; }
+        .game-stats { display: flex; justify-content: space-between; width: 100%; max-width: 800px; margin-bottom: 20px; font-size: 1.5rem; font-weight: bold; }
+        #target { position: absolute; font-size: 4rem; user-select: none; transition: transform 0.1s; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); }
+        #target:active { transform: scale(0.8); }
+        .reward-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 15, 13, 0.9); backdrop-filter: blur(5px); display: flex; flex-direction: column; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; z-index: 10; }
+        .reward-overlay.show { opacity: 1; pointer-events: all; }
+        .voucher-code { background: var(--primary); color: white; padding: 10px 30px; font-size: 2rem; font-weight: bold; border-radius: 10px; margin: 20px 0; letter-spacing: 2px; border: 2px dashed #fff; }
+
+        /* ================= FOOTER ================= */
+        footer { background: #050806; padding: 40px 50px; text-align: center; border-top: 1px solid var(--glass-border); }
+        .footer-text { color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header id="navbar">
+        <a href="#" class="logo">🥬 Panen<span>Digital</span></a>
+        <ul class="nav-links">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang">Sistem Kami</a></li>
+            <li><a href="#produk">Produk 3D</a></li>
+            <li><a href="#video-profil">Video</a></li>
+            <li><a href="#game">Misi Diskon</a></li>
+        </ul>
+    </header>
+
+    <section id="beranda" class="hero">
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="https://cdn.pixabay.com/video/2022/11/01/137402-766723048_large.mp4" type="video/mp4">
+        </video>
+        <div class="hero-content reveal">
+            <h1>Masa Depan <span>Pertanian</span></h1>
+            <p>Eksplorasi ekosistem pangan digital. Kami mengintegrasikan IoT dan logistik cerdas untuk membawa kesegaran langsung dari ladang ke meja Anda.</p>
+            <a href="#tentang" class="btn">Jelajahi Ekosistem</a>
+        </div>
+    </section>
+
+    <section id="tentang" class="tentang">
+        <h2 class="section-title reveal">Sistem Terintegrasi</h2>
+        <div class="cards-container reveal">
+            <div class="card-css">
+                <div class="icon">🛰️</div>
+                <h3>Smart Farming</h3>
+                <p>Sensor IoT di lahan memantau kelembapan dan nutrisi tanah secara real-time untuk panen optimal.</p>
+            </div>
+            <div class="card-css">
+                <div class="icon">📦</div>
+                <h3>Cold Chain Logistics</h3>
+                <p>Distribusi rantai dingin yang dikontrol AI memastikan suhu sayuran tetap stabil selama pengiriman.</p>
+            </div>
+            <div class="card-css">
+                <div class="icon">🛡️</div>
+                <h3>Blockchain Traceability</h3>
+                <p>Pindai QR code pada kemasan untuk melacak asal benih hingga tanggal panen sayuran Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="produk" class="produk">
+        <h2 class="section-title reveal">Visualisasi Panen</h2>
+        <div class="product-grid reveal">
+            <div class="tilt-card" data-tilt>
+                <img src="tomat-removebg-preview.png" alt="Tomat 3D">
+                <h3>Tomat Cherry Hidroponik</h3>
+                <p>Rp 25.000 / pack</p>
+            </div>
+            <div class="tilt-card" data-tilt>
+                <img src="brokoli-removebg-preview.png" alt="Brokoli 3D">
+                <h3>Brokoli Organik Super</h3>
+                <p>Rp 35.000 / kg</p>
+            </div>
+            <div class="tilt-card" data-tilt>
+                <img src="wortel-removebg-preview.png" alt="Wortel 3D">
+                <h3>Wortel Baby Brastagi</h3>
+                <p>Rp 20.000 / kg</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="video-profil" class="video-profil">
+        <h2 class="section-title reveal">Perjalanan Panen Kami</h2>
+        <div class="video-container reveal">
+            <video controls poster="Thumbnail.png">
+                <source src="Video_Anime_Petani_Panen_Raya.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section id="game" class="game-section">
+        <h2 class="section-title reveal">Misi: Tangkap Hasil Panen!</h2>
+        <p class="reveal" style="margin-bottom: 30px; text-align: center; color: #bbb;">Uji refleks Anda. Tangkap 10 sayuran bergerak dalam waktu kurang dari 15 detik untuk membuka Secret Box.</p>
+        
+        <div class="game-stats reveal">
+            <div>Skor: <span id="score" style="color: var(--primary);">0</span>/10</div>
+            <div>Waktu: <span id="timer" style="color: #E74C3C;">15</span>s</div>
+        </div>
+
+        <div class="game-container reveal">
+            <div id="target" style="display: none;">🥦</div>
+            <div class="reward-overlay" id="reward">
+                <h3 style="font-size: 2.5rem;">🎉 Misi Berhasil! 🎉</h3>
+                <p style="margin-top: 10px; font-size: 1.2rem;">Ini hadiah dari para petani untuk Anda:</p>
+                <div class="voucher-code">AGROTECH-X99</div>
+                <button class="btn" onclick="resetGame()" style="margin-top: 20px;">Main Lagi</button>
+            </div>
+            <div id="start-screen" style="position: absolute; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.6); z-index: 5;">
+                <button class="btn" onclick="startGame()">Mulai Simulasi</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2 class="logo" style="justify-content: center; margin-bottom: 20px;">🥬 Panen<span>Digital</span></h2>
+        <p class="footer-text">&copy; 2026 PanenDigital. Dikembangkan dengan teknologi web modern.</p>
+    </footer>
+
+    <script>
+        // --- 1. NAVBAR SCROLL EFFECT ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- 2. SCROLL REVEAL ANIMATION ---
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            reveals.forEach(reveal => {
+                const revealTop = reveal.getBoundingClientRect().top;
+                if (revealTop < windowHeight - 100) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Trigger on load
+
+        // --- 3. JS 3D TILT EFFECT UNTUK PRODUK ---
+        const tiltCards = document.querySelectorAll('.tilt-card');
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top; 
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -20;
+                const rotateY = ((x - centerX) / centerX) * 20;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+            });
+        });
+
+        // --- 4. ADVANCED GAMIFICATION (TIMER & DYNAMIC SPAWN) ---
+        let score = 0;
+        let timeLeft = 15;
+        let gameInterval;
+        let moveInterval;
+        let isPlaying = false;
+        
+        const target = document.getElementById('target');
+        const scoreEl = document.getElementById('score');
+        const timerEl = document.getElementById('timer');
+        const rewardOverlay = document.getElementById('reward');
+        const startScreen = document.getElementById('start-screen');
+        const container = document.querySelector('.game-container');
+        const items = ['🥦', '🍅', '🥕', '🌽', '🍆', '🥔'];
+
+        function moveTarget() {
+            const maxX = container.clientWidth - 80;
+            const maxY = container.clientHeight - 80;
+            target.style.left = Math.random() * maxX + 'px';
+            target.style.top = Math.random() * maxY + 'px';
+        }
+
+        function startGame() {
+            if(isPlaying) return;
+            isPlaying = true;
+            score = 0;
+            timeLeft = 15;
+            scoreEl.textContent = score;
+            timerEl.textContent = timeLeft;
+            
+            startScreen.style.display = 'none';
+            target.style.display = 'block';
+            target.textContent = items[0];
+            moveTarget();
+
+            moveInterval = setInterval(() => {
+                moveTarget();
+            }, 800);
+
+            gameInterval = setInterval(() => {
+                timeLeft--;
+                timerEl.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    endGame(false);
+                }
+            }, 1000);
+        }
+
+        target.addEventListener('mousedown', () => {
+            if(!isPlaying) return;
+            score++;
+            scoreEl.textContent = score;
+            
+            target.style.transform = 'scale(1.5)';
+            setTimeout(() => target.style.transform = 'scale(1)', 100);
+
+            if (score >= 10) {
+                endGame(true);
+            } else {
+                target.textContent = items[Math.floor(Math.random() * items.length)];
+                moveTarget();
+                clearInterval(moveInterval);
+                moveInterval = setInterval(moveTarget, Math.max(300, 800 - (score * 50)));
+            }
+        });
+
+        function endGame(isWin) {
+            isPlaying = false;
+            clearInterval(gameInterval);
+            clearInterval(moveInterval);
+            target.style.display = 'none';
+
+            if (isWin) {
+                rewardOverlay.classList.add('show');
+            } else {
+                startScreen.style.display = 'flex';
+                startScreen.innerHTML = `
+                    <div style="text-align: center;">
+                        <h3 style="margin-bottom: 10px; font-size: 2rem;">Waktu Habis!</h3>
+                        <p style="margin-bottom: 20px;">Anda hanya menangkap ${score} sayuran.</p>
+                        <button class="btn" onclick="startGame()">Coba Lagi</button>
+                    </div>
+                `;
+            }
+        }
+
+        function resetGame() {
+            rewardOverlay.classList.remove('show');
+            startScreen.style.display = 'flex';
+            startScreen.innerHTML = `<button class="btn" onclick="startGame()">Mulai Simulasi</button>`;
+        }
+    </script>
+</body>
+</html>
